@@ -1424,4 +1424,25 @@ const { compact = false } = Astro.props;
             animation: none;
         }
     }
+
+    .weekview__row--today {
+        padding-top: 38px;
+    }
+
+    .weekview__row--today .weekview__today-label {
+        top: 8px;
+        right: 12px;
+        line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+        .weekview__row--today {
+            padding-top: 33px;
+        }
+
+        .weekview__row--today .weekview__today-label {
+            top: 7px;
+            right: 9px;
+        }
+    }
 </style>
