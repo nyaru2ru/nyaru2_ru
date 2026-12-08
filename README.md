@@ -14,8 +14,6 @@ CMSで変更した内容は、サイトの次回ビルドで表示に反映。
 
 ## 日常の更新（Pages CMS）
 
-  2026-11-24、GOODS画像系削除 ""@1""
-
 | CMSのメニュー | 何を更新するか | 保存先 | 表示される場所 |
 
 | 配信・イベント予定 | 日時、曜日、配信先、公開/中止 | `src/content/schedule/.json` | HOMEのカレンダー、SCHEDULE、ACTIVITYの今後の予定 |
@@ -34,10 +32,9 @@ CMSで変更した内容は、サイトの次回ビルドで表示に反映。
 開始時間は `20:00` のように入力します。日付指定の「毎週の予定を置き換える」を有効にすると、同じ日の毎週予定を表示しません。
 
 お知らせは分類を選び、掲載日・タイトルを入力します。「公開する」を有効にしたものだけ表示されます。日付は `YYYY-MM-DD` として扱います。
-  2026-11-24、`yyyy年m月d日`に変更 ""@2""
 
-GOODSは最大10枚です。`public/goods/` にある画像を新しい順 """@1"""
-CMSに登録した画像の `addedAt` に `2026-10-29T14:30:00+09:00` のような日時があれば、その時刻が並び順に使われます。空欄または未登録ならファイルの作成・更新日時を使います。CMSで非表示にした画像は一覧から外れます。画像は縦横比を維持してカード内に縮小。 ""@1""
+GOODSは最大10枚です。`public/goods/` にある画像を新しい順
+CMSに登録した画像の `addedAt` に `2026-10-29T14:30:00+09:00` のような日時があれば、その時刻が並び順に使われます。空欄または未登録ならファイルの作成・更新日時を使います。CMSで非表示にした画像は一覧から外れます。画像は縦横比を維持してカード内に縮小。
 
 FAN ARTはCMSの作品情報を元に表示。「掲載許可あり」が有効な作品だけが掲載。画像をフォルダに入れるだけでは表示されません。
 
@@ -46,6 +43,7 @@ FAN ARTはCMSの作品情報を元に表示。「掲載許可あり」が有効�
 公開前に仮の文字・リンク・画像を置き換える場所です。
 
 | 現在の値・内容 | 編集するファイル | 項目 | 反映先 |
+
 | `名前入れる`、`ここにフルネームを入れる` | `src/data/site.ts` | `site.name`、`site.fullName` | HOME、サイトタイトル、検索用の説明 |
 
 | 検索エンジンへの掲載設定 | `src/data/site.ts` | `allowSearchIndexing` | 全ページの検索設定 |
@@ -78,9 +76,10 @@ FAN ARTはCMSの作品情報を元に表示。「掲載許可あり」が有効�
 
 | HOMEののぞき見動画 | `public/images/0001-0120.webm` | 動画ファイル本体 | HOME（処理は `PeekCharacter.astro`） |
 
-## 探す
+## 画面から探す
 
 | 画面 | URL | ページ | 関連ファイル |
+
 | HOME | `/` | `src/pages/index.astro` | `data/site.ts`、`data/pages.ts`、`content/media.json`、`data/activity.ts`、`WeeklyCalendar.astro`、`HomeAbout.astro`、`PeekCharacter.astro` |
 
 | ABOUT ME | `/about/` | `src/pages/about.astro` | `data/pages.ts`、`data/profile.ts` |
@@ -97,7 +96,7 @@ FAN ARTはCMSの作品情報を元に表示。「掲載許可あり」が有効�
 
 | CONTACT | `/contact/` | `src/pages/contact.astro` | `data/links.ts` |
 
-| SCHEDULE | `/schedule/` | `src/pages/schedule.astro` | `data/calendar.ts`、`WeeklyCalendar.astro`|
+| SCHEDULE | `/schedule/` | `src/pages/schedule.astro` | `data/calendar.ts`、`WeeklyCalendar.astro`（ナビには未掲載） |
 
 ## データが表示されるまで
 
@@ -123,11 +122,12 @@ BaseLayout ─> 共通ナビ・フッター・SiteDecorations・MediaSaveGuard
 ## よく触る
 
 | 変更内容 | 場所 |
-| GOODSの自動送りの間隔 | `src/components/GoodsSlideshow.astro` の `setInterval`（現在 `2800` ms） | ""@1""
 
-| GOODSの移動アニメーション | 同ファイルの `transition`（ `1400ms`） | ""@1""
+| GOODSの自動送りの間隔 | `src/components/GoodsSlideshow.astro` の `setInterval`（現在 `2800` ms） |
 
-| GOODSの選出数・並び順 | `src/pages/contents.astro` 冒頭（最大10枚） | ""@1""
+| GOODSの移動アニメーション | 同ファイルの `transition`（ `1400ms"） |
+
+| GOODSの選出数・並び順 | `src/pages/contents.astro` 冒頭（最大10枚） |
 
 | カレンダーのデータ取得・表示形式 | `src/data/calendar.ts`、`src/lib/calendar.ts`、`src/scripts/weekly-calendar.ts` |
 
@@ -141,7 +141,7 @@ BaseLayout ─> 共通ナビ・フッター・SiteDecorations・MediaSaveGuard
 
 | 画像の右クリック用メニュー | `src/components/MediaSaveGuard.astro` |
 
-| GOODSの紹介文 | CMSの「GOODSの紹介文」／`src/content/media.json` | ""@1""
+| GOODSの紹介文 | CMSの「GOODSの紹介文」／`src/content/media.json` |
 
 | CMSで表示する入力欄の追加・変更 | `.pages.yml`（必要に応じてデータを読む側も変更） |
 
@@ -166,7 +166,9 @@ HOMEの「わたしのこと」の動画はCMSに登録するとCMSの値が優�
 「これまでのこと」はPages CMSの同名メニューから日付と内容を1件ずつ登録します。6件まではそのまま表示し、7件以上で折りたたみます。CMSに登録がなければ `src/data/pages.ts` の `about.history` を表示します。
 
 HOMEの「次の予定」は配信・イベント予定に登録した最新の次回予定を使用します。毎週の予定にも対応します。
+
 FAN ARTは1ページ24作品です。ページ数はビルド時に作品件数から生成されます。掲載許可のある作品だけが対象です。
 
 ## 画像について
-`public` の画像・動画は維持してください。
+
+`public` の画像・動画は別途維持してください。今回の修正ファイルには含まれません。プロジェクトを展開するときは元の `public` を消さないでください。

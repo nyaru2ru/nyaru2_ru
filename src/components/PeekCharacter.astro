@@ -1,4 +1,3 @@
-
 ---
 interface Props {
     side?: "left" | "right";
@@ -6,47 +5,27 @@ interface Props {
 
 const { side = "left" } = Astro.props;
 
-const showPeekCharacter = true;
 const videoSrc = "/images/0001-0120.webm";
-const imageSrc = "/images/peek-Character.webp";
 ---
 
-{showPeekCharacter && (
-    <div
-        class="peek-character"
-        data-side={side}
-        data-peek-character
-        data-peek-webp-ready="false"
-        aria-hidden="true"
-    >
-        <video
-            class="peek-video peek-video--desktop"
-            src={videoSrc}
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-        ></video>
-
-        <img
-            class="peek-video peek-video--mobile"
-            src={imageSrc}
-            alt=""
-            loading="eager"
-            decoding="async"
-            draggable="false"
-            data-peek-image
-        />
-    </div>
-)}
+<div
+    class="peek-character"
+    data-side={side}
+    data-peek-character
+    aria-hidden="true"
+>
+    <video
+        class="peek-video"
+        src={videoSrc}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"></video>
+</div>
 
 <script>
     function setupPeekCharacter() {
-        const mobileQuery = window.matchMedia(
-            "(max-width: 1024px), (hover: none) and (pointer: coarse)",
-        );
-
         const characters = document.querySelectorAll<HTMLElement>(
             "[data-peek-character]",
         );
@@ -57,38 +36,16 @@ const imageSrc = "/images/peek-Character.webp";
             }
 
             const video = character.querySelector<HTMLVideoElement>("video");
-            const image = character.querySelector<HTMLImageElement>(
-                "[data-peek-image]",
-            );
 
-            if (!video || !image) return;
-
-            const updateImage = () => {
-                character.dataset.peekWebpReady =
-                    image.complete && image.naturalWidth > 0
-                        ? "true"
-                        : "false";
-            };
-
-            const updateVideo = () => {
-                if (mobileQuery.matches) {
-                    video.pause();
-                } else if (video.paused) {
-                    video.play().catch(() => {});
-                }
-            };
+            if (!video) return;
 
             video.playbackRate = 0.8;
 
-            if (character.dataset.peekInitialized !== "true") {
-                image.addEventListener("load", updateImage);
-                image.addEventListener("error", updateImage);
-                mobileQuery.addEventListener("change", updateVideo);
-                character.dataset.peekInitialized = "true";
+            if (video.paused) {
+                video.play().catch((error) => {
+                    console.warn("キャラクター動画の再生に失敗:", error);
+                });
             }
-
-            updateImage();
-            updateVideo();
         });
     }
 
@@ -125,6 +82,7 @@ const imageSrc = "/images/peek-Character.webp";
 
     .peek-video {
         display: block;
+
         width: 100%;
         height: auto;
         max-width: none;
@@ -136,18 +94,14 @@ const imageSrc = "/images/peek-Character.webp";
         box-shadow: none;
 
         transform-origin: 45% 82%;
+
         will-change: transform;
 
         transform: translateX(-108%) rotate(0deg);
 
-        animation: peek-left-gentle
-            var(--peek-duration) ease-in-out infinite;
+        animation: peek-left-gentle var(--peek-duration) ease-in-out infinite;
 
         animation-fill-mode: both;
-    }
-
-    .peek-video--mobile {
-        display: none;
     }
 
     @keyframes peek-left-gentle {
@@ -162,8 +116,7 @@ const imageSrc = "/images/peek-Character.webp";
 
         85.7%,
         89.8% {
-            transform: translateX(var(--peek-visible))
-                rotate(var(--peek-angle));
+            transform: translateX(var(--peek-visible)) rotate(var(--peek-angle));
         }
 
         93.9% {
@@ -182,7 +135,9 @@ const imageSrc = "/images/peek-Character.webp";
 
     .peek-character[data-side="right"] .peek-video {
         transform-origin: 55% 82%;
+
         transform: translateX(108%) rotate(0deg);
+
         animation-name: peek-right-gentle;
     }
 
@@ -207,19 +162,6 @@ const imageSrc = "/images/peek-Character.webp";
 
         100% {
             transform: translateX(108%) rotate(0deg);
-        }
-    }
-
-    @media (max-width: 1024px),
-        (hover: none) and (pointer: coarse) {
-
-        .peek-video--desktop {
-            display: none;
-        }
-
-        .peek-character[data-peek-webp-ready="true"]
-        .peek-video--mobile {
-            display: block;
         }
     }
 
